@@ -15,6 +15,23 @@
 - Fumi のダーク用の差し色は、ライトだけにする決まり（下の「画面の色」）より前に作ったもの
 - Fumi は Xcode のプロジェクト名とバンドル ID を旧名の Shiori のまま残している。Kura もパッケージ名などは旧名（personal-asset-manager）のまま。理由は各リポジトリの CLAUDE.md にある
 
+## Mac の置き場所
+
+自分用アプリは、Mac の `~/iPhoneApps/` にアプリ名のフォルダでまとめる（2026-12-11 に決めた）。
+
+| アプリ | 場所 | 前の場所 |
+|---|---|---|
+| Fumi | `~/iPhoneApps/Fumi` | `~/Projects/iphone-app` |
+| Kura | `~/iPhoneApps/Kura` | `~/Claude/personal-asset-manager` |
+| Nami | `~/iPhoneApps/Nami` | `~/Projects/Nami` |
+
+- フォルダ名はアプリ名にそろえる。GitHub のリポジトリ名やバンドル ID とは別のもので、フォルダ名を変えても、どちらも変わらない
+- 古いメモやドキュメントに前の場所が書いてあったら、今の場所に読み替える
+- 自動で起動する設定（`~/Library/LaunchAgents`）が、この場所を直接指している。フォルダを動かすときは、中の場所を書き換えて読み込み直す
+  - Kura のサーバー: `com.nagi.asset-manager`
+  - Fumi の署名の自動更新: `local.yomlia.renew-signing`
+- Claude アプリの Remote Control には `~/iPhoneApps` を1つだけ登録する。1つのセッションで全部のアプリを触れる
+
 ## 名前
 
 - 漢字1字の和語（訓読み）を、ローマ字4文字で書く。先頭だけ大文字
@@ -83,3 +100,4 @@ python3 Tools/colors.py 166
 1. 名前と色相を、上のルールで決める。画面の色は「画面の色」に従う（ライトだけ）
 2. アイコンの3枚を `icons/` に置く（`<名前>.png`、`<名前>-dark.png`、`<名前>-tinted.png`）
 3. この README のアプリ一覧に1行足す（名前、字、役割、形、色相、色、リポジトリ）
+4. Mac では `~/iPhoneApps/<名前>` に置き、「Mac の置き場所」の表に1行足す
